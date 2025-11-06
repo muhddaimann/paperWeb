@@ -1,6 +1,10 @@
 import React from "react";
 import { TextStyle } from "react-native";
-import { useTheme, Text as PaperText, type TextProps as PaperTextProps } from "react-native-paper";
+import {
+  useTheme,
+  Text as PaperText,
+  type TextProps as PaperTextProps,
+} from "react-native-paper";
 import { useDesign } from "../../contexts/designContext";
 
 type Weight = "reg" | "med" | "semibold" | "bold";
@@ -26,8 +30,23 @@ function BaseText({
   const { colors } = useTheme();
   const { tokens } = useDesign();
 
-  const w = tokens.typography.weights[weight];
-  const opacity = muted ? tokens.typography.opacities.muted : tokens.typography.opacities.normal;
+  const families: Record<Weight, string> = {
+    reg: "Inter_400Regular",
+    med: "Inter_500Medium",
+    semibold: "Inter_600SemiBold",
+    bold: "Inter_700Bold",
+  };
+
+  const fw: Record<Weight, "400" | "500" | "600" | "700"> = {
+    reg: "400",
+    med: "500",
+    semibold: "600",
+    bold: "700",
+  };
+
+  const opacity = muted
+    ? tokens.typography.opacities.muted
+    : tokens.typography.opacities.normal;
 
   return (
     <PaperText
@@ -35,9 +54,10 @@ function BaseText({
         {
           color: color ?? colors.onBackground,
           opacity,
-          fontWeight: w,
           fontSize: rest.size,
           textAlign: align,
+          fontFamily: families[weight],
+          fontWeight: fw[weight],
         },
         style,
       ]}
@@ -48,34 +68,54 @@ function BaseText({
   );
 }
 
-export function H1(props: BaseProps) {
+export function H1({ weight = "bold", ...props }: BaseProps) {
   const { tokens } = useDesign();
-  return <BaseText size={tokens.typography.sizes["3xl"]} weight="bold" {...props} />;
+  return (
+    <BaseText
+      size={tokens.typography.sizes["3xl"]}
+      weight={weight}
+      {...props}
+    />
+  );
 }
 
-export function H2(props: BaseProps) {
+export function H2({ weight = "bold", ...props }: BaseProps) {
   const { tokens } = useDesign();
-  return <BaseText size={tokens.typography.sizes["2xl"]} weight="bold" {...props} />;
+  return (
+    <BaseText
+      size={tokens.typography.sizes["2xl"]}
+      weight={weight}
+      {...props}
+    />
+  );
 }
 
-export function H3(props: BaseProps) {
+export function H3({ weight = "bold", ...props }: BaseProps) {
   const { tokens } = useDesign();
-  return <BaseText size={tokens.typography.sizes.xl} weight="bold" {...props} />;
+  return (
+    <BaseText size={tokens.typography.sizes.xl} weight={weight} {...props} />
+  );
 }
 
-export function Subtitle(props: BaseProps) {
+export function Subtitle({ weight = "semibold", ...props }: BaseProps) {
   const { tokens } = useDesign();
-  return <BaseText size={tokens.typography.sizes.lg} weight="semibold" {...props} />;
+  return (
+    <BaseText size={tokens.typography.sizes.lg} weight={weight} {...props} />
+  );
 }
 
-export function Body(props: BaseProps) {
+export function Body({ weight = "reg", ...props }: BaseProps) {
   const { tokens } = useDesign();
-  return <BaseText size={tokens.typography.sizes.md} weight="reg" {...props} />;
+  return (
+    <BaseText size={tokens.typography.sizes.md} weight={weight} {...props} />
+  );
 }
 
-export function BodySmall(props: BaseProps) {
+export function BodySmall({ weight = "reg", ...props }: BaseProps) {
   const { tokens } = useDesign();
-  return <BaseText size={tokens.typography.sizes.sm} weight="reg" {...props} />;
+  return (
+    <BaseText size={tokens.typography.sizes.sm} weight={weight} {...props} />
+  );
 }
 
 export function Caption(props: BaseProps) {
@@ -83,7 +123,14 @@ export function Caption(props: BaseProps) {
   return <BaseText size={tokens.typography.sizes.xs} muted {...props} />;
 }
 
-export function Overline(props: BaseProps) {
+export function Overline({ weight = "med", ...props }: BaseProps) {
   const { tokens } = useDesign();
-  return <BaseText size={tokens.typography.sizes.xs} weight="med" muted {...props} />;
+  return (
+    <BaseText
+      size={tokens.typography.sizes.xs}
+      weight={weight}
+      muted
+      {...props}
+    />
+  );
 }

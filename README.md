@@ -1,6 +1,6 @@
 # paperNative
 
-Learning template for **Expo + React Native Paper** with **personalized design tokens** and a simple overlay system (Alert / Confirm / Modal / Toast).
+Learning template for **Expo + React Native Paper** with **personalized design tokens** and a simple overlay system (Alert / Confirm / Modal / Toast). (WEB)
 
 ## Authors
 - [@muhddaimann](https://www.github.com/muhddaimann)
@@ -11,9 +11,9 @@ npm install
 npm run dev - ios
 
 
-paperNative/
+paperWeb/
 ├─ app/
-│  ├─ (tabs)/
+│  ├─ (sidebar)/
 │  │  ├─ a/
 │  │  │  ├─ _layout.tsx
 │  │  │  └─ index.tsx
@@ -24,6 +24,11 @@ paperNative/
 │  ├─ _layout.tsx
 │  └─ index.tsx
 ├─ assets/
+│  ├─ images/
+│  ├─ adaptive-icon.png
+│  ├─ favicon.png
+│  ├─ icon.png
+│  └─ splash-icon.png
 ├─ components/
 │  ├─ atom/
 │  │  └─ text.tsx
@@ -33,17 +38,19 @@ paperNative/
 │  │  ├─ modal.tsx
 │  │  └─ toast.tsx
 │  └─ shared/
-│     └─ header.tsx
+│     └─ sidebar.tsx
 ├─ constants/
 │  ├─ design.ts
 │  └─ theme.ts
 ├─ contexts/
 │  ├─ designContext.tsx
 │  ├─ overlayContext.tsx
+│  ├─ sidebarContext.tsx
 │  └─ themeContext.tsx
 ├─ hooks/
 │  ├─ useBlog.tsx
 │  ├─ useOverlay.tsx
+│  ├─ useSidebar.tsx
 │  └─ useText.tsx
 ├─ .gitignore
 ├─ app.json
@@ -52,3 +59,4 @@ paperNative/
 ├─ package.json
 ├─ README.md
 └─ tsconfig.json
+

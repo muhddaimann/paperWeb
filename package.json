@@ -1,9 +1,9 @@
 {
-  "name": "native",
+  "name": "web",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "scripts": {
-    "dev": "expo start --ios"
+    "dev": "expo start --web"
   },
   "dependencies": {
     "@expo-google-fonts/comic-neue": "^0.4.1",
@@ -15,12 +15,13 @@
     "expo-status-bar": "~3.0.8",
     "lucide-react-native": "^0.552.0",
     "react": "19.1.0",
-    "react-dom": "^19.1.0",
+    "react-dom": "19.1.0",
     "react-native": "0.81.5",
     "react-native-gesture-handler": "^2.29.1",
     "react-native-paper": "^5.14.5",
     "react-native-safe-area-context": "~5.6.0",
-    "react-native-screens": "~4.16.0"
+    "react-native-screens": "~4.16.0",
+    "react-native-web": "^0.21.0"
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
