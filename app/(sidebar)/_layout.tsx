@@ -5,11 +5,11 @@ import type { Href } from "expo-router";
 import { useTheme } from "react-native-paper";
 import { Sidebar } from "../../components/shared/sidebar";
 import { SidebarProvider } from "../../contexts/sidebarContext";
-import { Home, Info, PanelLeftClose } from "lucide-react-native";
+import { Atom, Dna, PanelLeftClose } from "lucide-react-native";
 
 const items: { href: Href; label: string; Icon: any }[] = [
-  { href: "/a", label: "Home", Icon: Home },
-  { href: "/b", label: "About", Icon: Info },
+  { href: "/a", label: "Atom", Icon: Atom },
+  { href: "/b", label: "Molecule", Icon: Dna },
 ];
 
 export default function SidebarLayout() {

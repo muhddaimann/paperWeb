@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import { View, Pressable, Animated, Platform } from "react-native";
-import { useTheme, Text, Button } from "react-native-paper";
+import { useTheme, Text } from "react-native-paper";
 import { useDesign } from "../../contexts/designContext";
 import type { ToastOptions } from "../../contexts/overlayContext";
 
@@ -33,7 +33,14 @@ export function ToastBar({
     return { bg, fg };
   }, [state.variant, colors]);
 
-  const translateY = useRef(new Animated.Value(80)).current;
+  const dist = tokens.spacing["3xl"];
+  const durIn = tokens.motion.duration.normal;
+  const durOut = tokens.motion.duration.fast;
+  const easeIn = tokens.motion.easing.accel;
+  const easeOut = tokens.motion.easing.decel;
+  const elev = tokens.elevation.level3;
+
+  const translateY = useRef(new Animated.Value(dist)).current;
   const opacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -41,30 +48,34 @@ export function ToastBar({
       Animated.parallel([
         Animated.timing(translateY, {
           toValue: 0,
-          duration: 180,
+          duration: durIn,
+          easing: easeOut,
           useNativeDriver: true,
         }),
         Animated.timing(opacity, {
           toValue: 1,
-          duration: 180,
+          duration: durIn,
+          easing: easeOut,
           useNativeDriver: true,
         }),
       ]).start();
     } else {
       Animated.parallel([
         Animated.timing(translateY, {
-          toValue: 80,
-          duration: 150,
+          toValue: dist,
+          duration: durOut,
+          easing: easeIn,
           useNativeDriver: true,
         }),
         Animated.timing(opacity, {
           toValue: 0,
-          duration: 150,
+          duration: durOut,
+          easing: easeIn,
           useNativeDriver: true,
         }),
       ]).start();
     }
-  }, [visible]);
+  }, [visible, dist, durIn, durOut, easeIn, easeOut, translateY, opacity]);
 
   useEffect(() => {
     if (!visible) return;
@@ -93,13 +104,13 @@ export function ToastBar({
             backgroundColor: "transparent",
             ...Platform.select({
               ios: {
-                shadowColor: "#000",
+                shadowColor: colors.shadow,
                 shadowOpacity: 0.18,
-                shadowRadius: 12,
-                shadowOffset: { width: 0, height: 8 },
+                shadowRadius: elev * 2,
+                shadowOffset: { width: 0, height: elev },
               },
-              android: { elevation: 6 },
-              default: { elevation: 6 },
+              android: { elevation: elev },
+              default: { elevation: elev },
             }),
           }}
         >
@@ -110,6 +121,7 @@ export function ToastBar({
               overflow: "hidden",
               paddingVertical: tokens.spacing.sm,
               paddingHorizontal: tokens.spacing.md,
+              minHeight: tokens.sizes.touch.minHeight,
             }}
           >
             <Pressable
@@ -122,8 +134,11 @@ export function ToastBar({
             >
               <View style={{ flex: 1, paddingVertical: tokens.spacing.xs }}>
                 <Text
-                  variant="bodyMedium"
-                  style={{ color: fg }}
+                  style={{
+                    color: fg,
+                    fontSize: tokens.typography.sizes.md,
+                    fontWeight: tokens.typography.weights.reg,
+                  }}
                   numberOfLines={2}
                 >
                   {state.message}
@@ -131,18 +146,27 @@ export function ToastBar({
               </View>
 
               {state.actionLabel ? (
-                <Button
-                  mode="text"
-                  compact
+                <Pressable
                   onPress={() => {
                     state.onAction?.();
                     onDismiss();
                   }}
-                  textColor={fg}
-                  style={{ marginLeft: tokens.spacing.xs }}
+                  hitSlop={tokens.sizes.touch.hitSlop}
+                  style={{
+                    paddingHorizontal: tokens.spacing.xs,
+                    paddingVertical: tokens.spacing.xs,
+                  }}
                 >
-                  {state.actionLabel}
-                </Button>
+                  <Text
+                    style={{
+                      color: fg,
+                      fontSize: tokens.typography.sizes.sm,
+                      fontWeight: tokens.typography.weights.semibold,
+                    }}
+                  >
+                    {state.actionLabel}
+                  </Text>
+                </Pressable>
               ) : null}
             </Pressable>
           </View>

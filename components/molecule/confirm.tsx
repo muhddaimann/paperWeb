@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Pressable, Platform } from "react-native";
-import { Button, Text, useTheme, Divider } from "react-native-paper";
+import { Text, useTheme, Divider } from "react-native-paper";
+import { Button } from "../atom/button";
 import { useDesign } from "../../contexts/designContext";
 import type { ConfirmOptions } from "../../contexts/overlayContext";
 
@@ -19,7 +20,8 @@ export function ConfirmDialog({
   const { tokens } = useDesign();
   if (!visible || !state) return null;
 
-  const okIsDestructive = state.variant === "error";
+  const radius = tokens.radii.lg;
+  const elevation = tokens.elevation.level3;
 
   return (
     <View
@@ -33,44 +35,52 @@ export function ConfirmDialog({
     >
       <Pressable
         onPress={onCancel}
-        style={{ position: "absolute", inset: 0, backgroundColor: "#00000088" }}
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundColor: colors.backdrop,
+        }}
       />
 
       <View
         style={{
           width: "90%",
-          maxWidth: 420,
-          borderRadius: tokens.radii.lg,
+          maxWidth: tokens.sizes.container.sm,
+          borderRadius: radius,
           backgroundColor: "transparent",
           ...Platform.select({
             ios: {
-              shadowColor: "#000",
+              shadowColor: colors.shadow,
               shadowOpacity: 0.18,
-              shadowRadius: 12,
-              shadowOffset: { width: 0, height: 8 },
+              shadowRadius: elevation * 2,
+              shadowOffset: { width: 0, height: elevation },
             },
-            android: { elevation: 6 },
-            default: { elevation: 6 },
+            android: { elevation },
+            default: { elevation },
           }),
         }}
       >
         <View
           style={{
             backgroundColor: colors.surface,
-            borderRadius: tokens.radii.lg,
+            borderRadius: radius,
             overflow: "hidden",
           }}
         >
           {state.title ? (
             <View
               style={{
-                padding: tokens.spacing.lg,
-                paddingBottom: tokens.spacing.sm,
+                paddingHorizontal: tokens.spacing.lg,
+                paddingTop: tokens.spacing.lg,
+                paddingBottom: tokens.spacing.xs,
               }}
             >
               <Text
-                variant="titleMedium"
-                style={{ color: colors.onBackground }}
+                style={{
+                  color: colors.onBackground,
+                  fontSize: tokens.typography.sizes.lg,
+                  fontWeight: tokens.typography.weights.bold,
+                }}
               >
                 {state.title}
               </Text>
@@ -85,8 +95,11 @@ export function ConfirmDialog({
               }}
             >
               <Text
-                variant="bodyMedium"
-                style={{ color: colors.onSurfaceVariant }}
+                style={{
+                  color: colors.onSurfaceVariant,
+                  fontSize: tokens.typography.sizes.md,
+                  fontWeight: tokens.typography.weights.reg,
+                }}
               >
                 {state.message}
               </Text>
@@ -102,17 +115,19 @@ export function ConfirmDialog({
               flexDirection: "row",
               justifyContent: "flex-end",
               gap: tokens.spacing.xs,
-              padding: tokens.spacing.md,
+              paddingVertical: tokens.spacing.md,
               paddingHorizontal: tokens.spacing.lg,
             }}
           >
-            <Button mode="text" onPress={onCancel}>
+            <Button mode="text" onPress={onCancel} rounded="sm">
               {state.cancelText ?? "Cancel"}
             </Button>
+
             <Button
               mode="contained"
+              tone={state.variant === "error" ? "error" : "primary"}
               onPress={onOk}
-              textColor={okIsDestructive ? colors.error : undefined}
+              rounded="sm"
             >
               {state.okText ?? "OK"}
             </Button>

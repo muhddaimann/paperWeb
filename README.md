@@ -31,6 +31,7 @@ paperWeb/
 │  └─ splash-icon.png
 ├─ components/
 │  ├─ atom/
+│  │  ├─ button.tsx
 │  │  └─ text.tsx
 │  ├─ molecule/
 │  │  ├─ alert.tsx

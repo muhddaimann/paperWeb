@@ -1,11 +1,9 @@
 import React from "react";
-import { View, Animated, Easing, Pressable } from "react-native";
+import { View, Animated, Pressable, Platform } from "react-native";
 import { useTheme } from "react-native-paper";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useDesign } from "../../contexts/designContext";
 import type { ModalOptions } from "../../contexts/overlayContext";
-
-const DURATION = 240;
 
 export function ModalSheet({
   visible,
@@ -25,37 +23,42 @@ export function ModalSheet({
   const opacity = React.useRef(new Animated.Value(0)).current;
   const [mounted, setMounted] = React.useState(visible);
 
+  const durIn = tokens.motion.duration.normal;
+  const durOut = tokens.motion.duration.normal;
+  const easeOut = tokens.motion.easing.decel;
+  const easeIn = tokens.motion.easing.accel;
+
   React.useEffect(() => {
     if (visible) {
       setMounted(true);
-      translateY.setValue(40);
+      translateY.setValue(tokens.spacing.lg * 2);
       opacity.setValue(0);
       Animated.parallel([
         Animated.timing(translateY, {
           toValue: 0,
-          duration: DURATION,
-          easing: Easing.out(Easing.cubic),
+          duration: durIn,
+          easing: easeOut,
           useNativeDriver: true,
         }),
         Animated.timing(opacity, {
           toValue: 1,
-          duration: DURATION,
-          easing: Easing.out(Easing.cubic),
+          duration: durIn,
+          easing: easeOut,
           useNativeDriver: true,
         }),
       ]).start();
     } else if (mounted) {
       Animated.parallel([
         Animated.timing(translateY, {
-          toValue: 40,
-          duration: DURATION,
-          easing: Easing.in(Easing.cubic),
+          toValue: tokens.spacing.lg * 2,
+          duration: durOut,
+          easing: easeIn,
           useNativeDriver: true,
         }),
         Animated.timing(opacity, {
           toValue: 0,
-          duration: DURATION,
-          easing: Easing.in(Easing.cubic),
+          duration: durOut,
+          easing: easeIn,
           useNativeDriver: true,
         }),
       ]).start(({ finished }) => finished && setMounted(false));
@@ -63,6 +66,11 @@ export function ModalSheet({
   }, [visible]);
 
   if (!mounted) return null;
+
+  const radius = tokens.layout.radiusForSheets;
+  const elev = tokens.elevation.level4;
+  const gripW = tokens.spacing.lg * 2;
+  const gripH = Math.max(2, Math.round(tokens.spacing.xxs / 2));
 
   return (
     <View
@@ -72,43 +80,50 @@ export function ModalSheet({
       <Animated.View style={{ position: "absolute", inset: 0, opacity }}>
         <Pressable
           onPress={canDismiss ? onDismiss : undefined}
-          style={{ flex: 1, backgroundColor: "#00000088" }}
+          style={{ flex: 1, backgroundColor: colors.backdrop }}
         />
       </Animated.View>
 
       <Animated.View style={{ transform: [{ translateY }] }}>
-        {/* Shadow wrapper: no paddingBottom here */}
         <View
           style={{
             width: "100%",
-            shadowColor: "#000",
-            shadowOpacity: 0.18,
-            shadowRadius: 16,
-            shadowOffset: { width: 0, height: -8 },
-            elevation: 16,
             backgroundColor: "transparent",
+            ...Platform.select({
+              ios: {
+                shadowColor: colors.shadow,
+                shadowOpacity: tokens.opacity.focus,
+                shadowRadius: elev * 2,
+                shadowOffset: { width: 0, height: -elev },
+              },
+              android: { elevation: elev },
+              default: { elevation: elev },
+            }),
           }}
         >
-          {/* Inner sheet: apply safe-area padding here so it paints the same color */}
           <View
             style={{
               backgroundColor: colors.surface,
-              borderTopLeftRadius: tokens.radii.xl,
-              borderTopRightRadius: tokens.radii.xl,
+              borderTopLeftRadius: radius,
+              borderTopRightRadius: radius,
               overflow: "hidden",
               paddingBottom: insets.bottom + tokens.spacing.md,
             }}
           >
             <View
-              style={{ alignItems: "center", paddingTop: tokens.spacing.sm }}
+              style={{
+                alignItems: "center",
+                paddingTop: tokens.spacing.sm,
+                paddingBottom: tokens.spacing.xs,
+              }}
             >
               <View
                 style={{
-                  width: 36,
-                  height: 4,
-                  borderRadius: 999,
+                  width: gripW,
+                  height: gripH,
+                  borderRadius: tokens.radii.pill,
                   backgroundColor: colors.outlineVariant,
-                  opacity: 0.8,
+                  opacity: tokens.opacity.hover,
                 }}
               />
             </View>
